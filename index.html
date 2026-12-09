@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indigenous Earthworks in Eastern North America</title>
+<meta name="description" content="A digital humanities StoryMap of Indigenous earthworks in the Midwest and Southeastern United States: Poverty Point, Serpent Mound, the Hopewell Great Circle, Cahokia, Moundville, and Ocmulgee. By Cassidy Hall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.knightlab.com/libs/storymapjs/0.9.6/css/storymap.css">
+<script src="https://cdn.knightlab.com/libs/storymapjs/0.9.6/js/storymap-min.js"></script>
+<script src="storymap-data.js"></script>
+<style>
+:root {
+  --paper: #faf7f1;
+  --paper-2: #f2ede3;
+  --ink: #1f1c18;
+  --ink-2: #4a433b;
+  --muted: #7a6f63;
+  --rule: #d9d0c2;
+  --accent: #a4542f;      /* terracotta */
+  --accent-ink: #8a4424;
+  --sage: #5e7a68;
+  --p-archaic: #c6a77c;
+  --p-early: #a3b585;
+  --p-middle: #7fa38c;
+  --p-late: #b5a585;
+  --p-miss: #c98d6b;
+  --bar: #5e7a68;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1b1916; --paper-2: #24211d; --ink: #ece6dc; --ink-2: #cfc6b8; --muted: #a39887; --rule: #3c362f;
+    --accent: #d98a62; --accent-ink: #e9a483; --sage: #8fb39c;
+    --p-archaic: #7a6447; --p-early: #5f6d48; --p-middle: #4b6a56; --p-late: #6b604b; --p-miss: #82573f; --bar: #8fb39c;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1b1916; --paper-2: #24211d; --ink: #ece6dc; --ink-2: #cfc6b8; --muted: #a39887; --rule: #3c362f;
+  --accent: #d98a62; --accent-ink: #e9a483; --sage: #8fb39c;
+  --p-archaic: #7a6447; --p-early: #5f6d48; --p-middle: #4b6a56; --p-late: #6b604b; --p-miss: #82573f; --bar: #8fb39c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18.5px;
+  line-height: 1.68;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+.sc { font-variant: small-caps; letter-spacing: .04em; }
+.ui { font-family: "Work Sans", system-ui, sans-serif; }
+
+/* Layout: a narrow text column, with wider figures */
+.col { max-width: 700px; margin: 0 auto; padding: 0 16px; }
+.wide { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Masthead ---------- */
+.masthead { padding: 44px 0 0; }
+.running-head {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font: 500 .74rem "Work Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 10px;
+}
+.masthead h1 {
+  font-weight: 600; font-size: clamp(2.1rem, 5.4vw, 3.3rem); line-height: 1.08;
+  letter-spacing: -.01em; margin: 40px 0 12px;
+}
+.masthead .subtitle { font-style: italic; font-size: 1.2rem; color: var(--ink-2); margin: 0 0 22px; }
+.byline { margin: 0; font-size: 1.02rem; }
+.byline .affil { display: block; color: var(--muted); font-size: .92rem; }
+.double-rule { border: 0; border-top: 3px double var(--rule); margin: 30px 0 0; }
+
+.abstract { margin: 30px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(--accent); font-size: .97rem; color: var(--ink-2); }
+.abstract h2 { font: 600 .78rem "Work Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; border: 0; padding: 0; }
+.abstract p { margin: 0; }
+.keywords { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+.keywords b { font-weight: 600; font-variant: small-caps; letter-spacing: .05em; color: var(--ink-2); }
+
+/* ---------- Contents nav ---------- */
+nav.toc {
+  position: sticky; top: 0; z-index: 1000;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule); margin-top: 34px;
+}
+nav.toc .wide { display: flex; align-items: center; gap: 4px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+nav.toc a { font: 500 .84rem "Work Sans", sans-serif; padding: 12px 9px; color: var(--ink-2); text-decoration: none; }
+nav.toc a .n { color: var(--accent); margin-right: 4px; }
+nav.toc a:hover { color: var(--accent); }
+.theme-toggle {
+  margin-left: auto; flex: none; background: none; border: 1px solid var(--rule); color: var(--muted);
+  border-radius: 999px; padding: 3px 11px; font: 500 .76rem "Work Sans", sans-serif; cursor: pointer;
+}
+
+/* ---------- Sections ---------- */
+section { padding-top: 64px; scroll-margin-top: 52px; }
+h2.sec {
+  font-weight: 600; font-size: 1.45rem; font-variant: small-caps; letter-spacing: .03em;
+  margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+}
+h2.sec .n { color: var(--accent); font-variant: normal; margin-right: .5em; font-variant-numeric: oldstyle-nums; }
+h3 { font-size: 1.08rem; font-weight: 600; margin: 1.6em 0 .4em; }
+p { margin: 0 0 1em; }
+.lead { color: var(--ink-2); }
+sup.fn a { text-decoration: none; font: 600 .7em "Work Sans", sans-serif; padding: 0 1px; }
+
+/* Figure frames */
+figure { margin: 26px 0 0; }
+figcaption {
+  font: 400 .84rem/1.5 "Work Sans", sans-serif; color: var(--muted); margin-top: 10px; max-width: 760px;
+}
+figcaption b { color: var(--ink-2); font-weight: 600; }
+
+/* ---------- Map + journey bar ---------- */
+.journey {
+  border: 1px solid var(--rule); border-bottom: 0; background: var(--paper-2);
+  padding: 10px 14px 0; border-radius: 6px 6px 0 0;
+}
+.journey-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.journey-now { font: 600 .95rem "Source Serif 4", serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.journey-count { font: 500 .76rem "Work Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); flex: none; }
+.journey-stops {
+  list-style: none; margin: 8px 0 0; padding: 0 0 10px; display: flex; gap: 2px;
+  overflow-x: auto; scrollbar-width: thin; scroll-behavior: smooth;
+}
+.journey-stops button {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  background: none; border: 0; border-radius: 999px; padding: 5px 10px; cursor: pointer;
+  font: 500 .78rem "Work Sans", sans-serif; color: var(--muted); transition: background .3s, color .3s;
+  white-space: nowrap;
+}
+.journey-stops button .dot {
+  width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; transition: all .3s;
+}
+.journey-stops button.visited { color: var(--ink-2); }
+.journey-stops button.visited .dot { background: var(--sage); border-color: var(--sage); }
+.journey-stops button.current { background: var(--accent); color: #fff; }
+.journey-stops button.current .dot { background: #fff; border-color: #fff; }
+.journey-stops button:hover:not(.current) { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink); }
+.journey-track { height: 3px; background: var(--rule); margin: 0 -14px; }
+.journey-fill { height: 100%; width: 0; background: var(--accent); transition: width 1.4s cubic-bezier(.65,0,.35,1); }
+
+#storymap-embed {
+  width: 100%; height: 78vh; min-height: 520px; max-height: 740px;
+  border: 1px solid var(--rule); border-top: 0; background: #fff; border-radius: 0 0 6px 6px; overflow: hidden;
+}
+
+/* Mound-pin markers (restyle StoryMapJS default divIcon markers) */
+.vco-map .vco-mapmarker, .vco-map .vco-mapmarker-active {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 52'%3E%3Cpath d='M19 50.5C19 50.5 3.5 31.5 3.5 19A15.5 15.5 0 1 1 34.5 19C34.5 31.5 19 50.5 19 50.5Z' fill='%235e7a68' stroke='%23faf7f1' stroke-width='2'/%3E%3Cpath d='M8.5 24.5Q12 17 15 24.5Q19.5 11.5 24 24.5Q27 18.5 30 24.5Z' fill='%23faf7f1'/%3E%3Cpath d='M7.5 25.5H30.5' stroke='%23faf7f1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom / 28px 38px;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
+  transition: filter .3s;
+}
+.vco-map .vco-mapmarker-active {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 52'%3E%3Cpath d='M19 50.5C19 50.5 3.5 31.5 3.5 19A15.5 15.5 0 1 1 34.5 19C34.5 31.5 19 50.5 19 50.5Z' fill='%23a4542f' stroke='%23faf7f1' stroke-width='2'/%3E%3Cpath d='M8.5 24.5Q12 17 15 24.5Q19.5 11.5 24 24.5Q27 18.5 30 24.5Z' fill='%23faf7f1'/%3E%3Cpath d='M7.5 25.5H30.5' stroke='%23faf7f1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 38px 52px;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.45));
+}
+.vco-map .vco-mapmarker:before, .vco-map .vco-mapmarker-active:before,
+.vco-map .vco-mapmarker-icon:after { content: none !important; display: none !important; }
+.vco-map .vco-mapmarker:hover { filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)) brightness(1.1); }
+
+/* Gentle fade-in of slide text on arrival */
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.vco-slide-content.arrive .vco-text { animation: riseIn .9s cubic-bezier(.2,.7,.2,1) .35s both; }
+.vco-slide-content.arrive .vco-media { animation: riseIn .9s cubic-bezier(.2,.7,.2,1) .15s both; }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 16px 10px; overflow-x: auto; }
+.tl-inner { position: relative; min-width: 760px; margin: 0 30px; }
+.tl-bands { position: relative; height: 30px; border-radius: 3px; overflow: hidden; }
+.tl-band {
+  position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  font: 500 .7rem "Work Sans", sans-serif; letter-spacing: .02em; color: var(--ink);
+  border-right: 1px solid var(--paper-2); text-align: center; line-height: 1.1; padding: 0 2px;
+}
+.tl-rows { position: relative; margin-top: 10px; }
+.tl-row { position: relative; height: 32px; }
+.tl-row::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; border-top: 1px dotted var(--rule); }
+.tl-bar {
+  position: absolute; top: 9px; height: 14px; border-radius: 7px; background: var(--bar); border: 0; padding: 0;
+  cursor: pointer; min-width: 10px; transition: background .2s, transform .2s;
+}
+.tl-bar.point { width: 14px; height: 14px; border-radius: 50%; min-width: 0; margin-left: -7px; }
+.tl-bar:hover, .tl-bar:focus-visible { background: var(--accent); outline: none; transform: scaleY(1.25); }
+.tl-label { position: absolute; top: 5px; font: 600 .8rem "Work Sans", sans-serif; white-space: nowrap; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+.tl-label:hover { color: var(--accent); }
+.tl-label sup { color: var(--accent); }
+.tl-axis { position: relative; height: 28px; border-top: 1px solid var(--muted); margin-top: 6px; }
+.tl-tick { position: absolute; top: 0; font: 500 .7rem "Work Sans", sans-serif; color: var(--muted); transform: translateX(-50%); padding-top: 5px; white-space: nowrap; }
+.tl-tick::before { content: ""; position: absolute; top: -1px; left: 50%; height: 5px; border-left: 1px solid var(--muted); }
+
+table.dates { width: 100%; border-collapse: collapse; font-size: .93rem; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+table.dates caption { caption-side: top; text-align: left; font: 400 .84rem "Work Sans", sans-serif; color: var(--muted); padding-bottom: 8px; }
+table.dates caption b { color: var(--ink-2); font-weight: 600; }
+table.dates th, table.dates td { text-align: left; padding: 7px 10px 7px 0; vertical-align: top; }
+table.dates thead th { font-weight: 600; font-variant: small-caps; letter-spacing: .04em; border-bottom: 1px solid var(--ink); }
+table.dates tbody tr + tr td { border-top: 1px solid var(--rule); }
+.table-wrap { overflow-x: auto; margin-top: 34px; }
+.table-note { font-size: .84rem; color: var(--muted); margin-top: 8px; }
+
+/* ---------- Periods ---------- */
+.period { position: relative; padding: 2px 0 2px 20px; margin: 0 0 26px; }
+.period::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; border-radius: 2px; background: var(--c); }
+.period h3 { margin: 0; font-style: italic; font-size: 1.15rem; }
+.period .dates { font-variant: small-caps; letter-spacing: .05em; color: var(--muted); font-size: .95rem; margin: 0 0 6px; }
+.period p { margin: 0 0 6px; }
+.period .sites { font-size: .9rem; color: var(--muted); }
+.period .sites b { color: var(--ink-2); font-weight: 600; }
+.note { font-size: .9rem; color: var(--muted); font-style: italic; }
+
+/* ---------- Glossary ---------- */
+dl.glossary { margin: 0; }
+dl.glossary div { padding: 10px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+dl.glossary dt { font-weight: 600; font-variant: small-caps; letter-spacing: .04em; font-size: 1.05rem; }
+dl.glossary dd { margin: 2px 0 0; font-size: .95rem; color: var(--ink-2); }
+@media (min-width: 900px) {
+  dl.glossary { columns: 2; column-gap: 44px; }
+}
+
+/* ---------- References ---------- */
+.refs h3 { font-variant: small-caps; letter-spacing: .05em; font-size: 1rem; color: var(--ink-2); margin: 1.8em 0 .6em; }
+.refs ul, .footnotes ol { padding: 0; margin: 0; }
+.refs ul { list-style: none; }
+.refs li { padding-left: 2em; text-indent: -2em; margin: 0 0 10px; font-size: .94rem; overflow-wrap: anywhere; }
+.footnotes ol { padding-left: 1.4em; font-size: .9rem; color: var(--ink-2); }
+.refs .footnotes li { margin-bottom: 8px; padding-left: 0; text-indent: 0; font-size: .9rem; }
+
+footer { margin-top: 72px; padding: 22px 0 44px; border-top: 3px double var(--rule); color: var(--muted); font: 400 .82rem "Work Sans", sans-serif; }
+footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .masthead { padding-top: 24px; }
+  .masthead h1 { margin-top: 26px; }
+  #storymap-embed { height: 72vh; min-height: 460px; }
+  table.dates th:nth-child(4), table.dates td:nth-child(4) { display: none; }
+}
+@media print {
+  nav.toc, #map-figure, .theme-toggle { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section { padding-top: 18pt; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="col">
+    <div class="running-head"><span>Intro to Digital Humanities</span><span>Final Project · December 2026</span></div>
+    <h1>Indigenous Earthworks in Eastern North America</h1>
+    <p class="subtitle">Monuments, ritual economies, and the Indigenous builders of the Midwest and Southeast</p>
+    <p class="byline"><strong>Cassidy Hall</strong></p>
+
+    <div class="abstract">
+      <h2>Abstract</h2>
+      <p>These are a few of the many earthworks and earthwork-rich archaeological sites created by Indigenous communities of North America. Recognizing the effort and capability behind these works, and breaking down fraudulent claims about their origins, is pivotal to fully appreciating the complexity of past Indigenous peoples. This project maps six sites, from Late Archaic Poverty Point to Mississippian Ocmulgee, and places them within the regional chronology of the Midwest and Southeast.</p>
+      <p class="keywords"><b>Keywords:</b> earthworks · Hopewell · Mississippian · ritual economy · Indigenous history · digital mapping</p>
+    </div>
+  </div>
+  <hr class="double-rule" style="max-width:668px;margin-left:auto;margin-right:auto">
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wide">
+    <a href="#map-section"><span class="n">1</span>Map</a>
+    <a href="#timeline"><span class="n">2</span>Chronology</a>
+    <a href="#periods"><span class="n">3</span>Cultural Periods</a>
+    <a href="#glossary"><span class="n">4</span>Glossary</a>
+    <a href="#about"><span class="n">5</span>About &amp; Methods</a>
+    <a href="#references">References</a>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode">Light / Dark</button>
+  </div>
+</nav>
+
+<main>
+
+<section id="map-section">
+  <div class="col">
+    <h2 class="sec"><span class="n">1</span>Interactive Map</h2>
+    <p class="lead">The map follows a route through the earthworks, from the Hopewell Great Circle in Ohio to Cahokia in Illinois, Serpent Mound, Poverty Point in Louisiana, Moundville in Alabama, and Ocmulgee in Georgia. Use the arrows on the map, or choose a stop from the route bar.</p>
+  </div>
+  <div class="wide">
+    <figure id="map-figure">
+      <div class="journey" aria-label="Route progress">
+        <div class="journey-top">
+          <span class="journey-now" id="journeyNow">Overview</span>
+          <span class="journey-count" id="journeyCount">Stop 1 of 10</span>
+        </div>
+        <ol class="journey-stops" id="journeyStops"></ol>
+        <div class="journey-track"><div class="journey-fill" id="journeyFill"></div></div>
+      </div>
+      <div id="storymap-embed"></div>
+      <figcaption><b>Figure 1.</b> Interactive StoryMap of selected Indigenous earthwork sites in eastern North America. Map built with <a href="https://storymap.knightlab.com/" target="_blank" rel="noopener">StoryMapJS</a> (Knight Lab). Basemap tiles © Esri and contributors.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="col">
+    <h2 class="sec"><span class="n">2</span>Chronology</h2>
+    <p class="lead">When each earthwork was built and used, set against the cultural periods of the Midwest and Southeast. Select a site to view it on the map. Dates are approximate.</p>
+  </div>
+  <div class="wide">
+    <figure>
+      <div class="timeline" role="figure" aria-label="Timeline of earthwork sites from 2000 BCE to 1600 CE">
+        <div class="tl-inner" id="tl"></div>
+      </div>
+      <figcaption><b>Figure 2.</b> Chronology of the mapped sites against regional cultural periods, c. 2000 BCE – 1600 CE. Bars show approximate spans of construction and use; the dot marks a single estimated construction date.</figcaption>
+    </figure>
+  </div>
+  <div class="col">
+    <div class="table-wrap">
+      <table class="dates">
+        <caption><b>Table 1.</b> Approximate dates of construction and use</caption>
+        <thead><tr><th>Site</th><th>Approx. dates</th><th>Period</th><th>Location</th></tr></thead>
+        <tbody id="tl-table"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="periods">
+  <div class="col">
+    <h2 class="sec"><span class="n">3</span>Cultural Periods</h2>
+    <p class="lead">Archaeologists divide the deep history of the Midwest and Southeastern United States into broad periods based on changes in technology, food, settlement, and monument building. The dates below are approximate for this region and shift somewhat from place to place.</p>
+
+    <div class="period" style="--c: var(--p-archaic)">
+      <h3>Archaic Period</h3>
+      <p class="dates">c. 8000 – 1000 BCE · Late Archaic c. 3000 – 1000 BCE</p>
+      <p>Archaic peoples lived by hunting, fishing, and gathering a wide range of wild plants and animals, moving seasonally across familiar territories. By the Late Archaic, communities in the Lower Mississippi Valley were building the first large earthworks in North America, without farming and without a ruling class. Long-distance exchange moved copper, stone, and other materials across hundreds of miles.</p>
+      <p class="sites">Site: <b>Poverty Point</b> (Louisiana)</p>
+    </div>
+
+    <div class="period" style="--c: var(--p-early)">
+      <h3>Early Woodland Period (Adena)</h3>
+      <p class="dates">c. 1000 – 200 BCE</p>
+      <p>The Woodland period is marked by the spread of pottery and the cultivation of native seed plants such as goosefoot, sunflower, and squash. In the Ohio Valley, the Adena culture built conical burial mounds and circular earthen enclosures, often placing important people and objects within them.</p>
+      <p class="sites">Site: <b>Serpent Mound</b> (Ohio), most recently dated to c. 300 BCE and attributed to the Adena.<sup class="fn"><a href="#fn1" id="fnref1b">1</a></sup></p>
+    </div>
+
+    <div class="period" style="--c: var(--p-middle)">
+      <h3>Middle Woodland Period (Hopewell)</h3>
+      <p class="dates">c. 200 BCE – 500 CE · Ohio Hopewell earthworks c. 1 – 400 CE</p>
+      <p>Hopewell was not a single tribe but a shared set of ceremonial practices that linked communities across the Midwest. In southern Ohio, these communities built enormous geometric earthworks of circles, squares, and octagons, some aligned to the movements of the moon and sun. Exotic materials such as obsidian, Great Lakes copper, Gulf Coast shell, and Appalachian mica arrived through the <em>Hopewell Interaction Sphere</em>.</p>
+      <p class="sites">Site: <b>Newark Great Circle</b>, part of the Hopewell Ceremonial Earthworks (Ohio)</p>
+    </div>
+
+    <div class="period" style="--c: var(--p-late)">
+      <h3>Late Woodland Period</h3>
+      <p class="dates">c. 500 – 1000 CE</p>
+      <p>After the Hopewell era, large ceremonial earthworks became less common in Ohio. Populations grew, villages became more settled, the bow and arrow came into use, and maize gradually became important. In the upper Midwest, people built effigy mounds in animal shapes. Toward the end of this period, communities in the American Bottom near present-day St. Louis began the changes that led to Cahokia.</p>
+      <p class="sites">Transition into the Mississippian period</p>
+    </div>
+
+    <div class="period" style="--c: var(--p-miss)">
+      <h3>Mississippian Period</h3>
+      <p class="dates">c. 900 – 1600 CE</p>
+      <p>Mississippian societies were built on maize farming and organized around towns with flat-topped <em>platform mounds</em> facing open plazas. Many were <em>chiefdoms</em>, with hereditary leaders, elite burials, and shared religious imagery that archaeologists call the Southeastern Ceremonial Complex. Cahokia was the largest Mississippian center. Moundville and Ocmulgee were major regional capitals. Many centers declined before European contact, and Spanish expeditions in the 1500s spread disease and disruption. Present-day nations such as the Muscogee (Creek), Chickasaw, Choctaw, and Osage are among the descendants of Mississippian peoples.</p>
+      <p class="sites">Sites: <b>Cahokia</b> (Illinois), <b>Moundville</b> (Alabama), <b>Ocmulgee Mounds</b> (Georgia)</p>
+    </div>
+
+    <p class="note">Period boundaries differ by region and by source. For example, Tainter (2019) dates the Mississippian period to 800–1600 A.D., and the National Park Service places its start around 900 CE at Ocmulgee.</p>
+  </div>
+</section>
+
+<section id="glossary">
+  <div class="col">
+    <h2 class="sec"><span class="n">4</span>Glossary</h2>
+  </div>
+  <div class="wide" style="max-width:1000px">
+    <dl class="glossary">
+      <div><dt>Adena</dt><dd>An Early Woodland culture of the Ohio Valley (c. 800 BCE – 100 CE), known for conical burial mounds and circular enclosures.</dd></div>
+      <div><dt>Chiefdom</dt><dd>A society led by hereditary leaders, with ranked social classes and centralized control over labor and goods. Many Mississippian societies were chiefdoms.</dd></div>
+      <div><dt>Conical mound</dt><dd>A cone- or dome-shaped mound, often built over burials.</dd></div>
+      <div><dt>Earthwork</dt><dd>Any human-made structure of piled or shaped earth, including mounds, embankments, ridges, and enclosures.</dd></div>
+      <div><dt>Effigy mound</dt><dd>A mound built in the shape of an animal, person, or symbol, such as Serpent Mound.</dd></div>
+      <div><dt>Egalitarian society</dt><dd>A society without strong differences in rank, wealth, or power between its members.</dd></div>
+      <div><dt>Fort Ancient</dt><dd>A culture in the middle Ohio Valley (c. 1000 – 1650 CE). Earlier research credited it with building Serpent Mound; newer dating suggests it may have repaired or reused the mound.</dd></div>
+      <div><dt>Galena</dt><dd>A shiny lead mineral prized for ornaments and pigment. Galena found at Poverty Point has been traced to sources in Missouri.</dd></div>
+      <div><dt>Hopewell</dt><dd>A widespread Middle Woodland tradition of shared ceremony, trade, and monumental earthwork building, centered in Ohio and Illinois.</dd></div>
+      <div><dt>Hopewell Interaction Sphere</dt><dd>The network through which Hopewell communities exchanged exotic materials and ideas across much of eastern North America.</dd></div>
+      <div><dt>Mississippian</dt><dd>The farming-based culture (c. 900 – 1600 CE) that built platform mound towns across the Midwest and Southeast, including Cahokia, Moundville, and Ocmulgee.</dd></div>
+      <div><dt>Palisade</dt><dd>A defensive wall of upright wooden posts, like the one that surrounded Moundville on three sides.</dd></div>
+      <div><dt>Platform mound</dt><dd>A flat-topped mound that supported a temple, council house, or elite residence. Monks Mound at Cahokia is the largest in North America.</dd></div>
+      <div><dt>Plaza</dt><dd>A large open, often leveled space at the center of a mound town, used for gatherings, ceremonies, and games.</dd></div>
+      <div><dt>Radiocarbon dating</dt><dd>A method of dating organic material, such as charcoal or bone, by measuring the decay of carbon-14. It is the main tool for dating earthworks.</dd></div>
+      <div><dt>Ritual economy</dt><dd>An economy in which labor, goods, and resources are driven by spiritual belief and community ties rather than by financial incentive or force.</dd></div>
+      <div><dt>Trace element analysis</dt><dd>A lab technique that identifies the chemical "fingerprint" of a material, such as stone or galena, to trace where it came from.</dd></div>
+      <div><dt>Woodland period</dt><dd>The era between the Archaic and Mississippian periods (c. 1000 BCE – 1000 CE), marked by pottery, early plant cultivation, and mound building.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="about">
+  <div class="col">
+    <h2 class="sec"><span class="n">5</span>About &amp; Methodology</h2>
+    <p>This website was created by <strong>Cassidy Hall</strong> as a final project for <strong>Intro to Digital Humanities</strong>. It traces six major Indigenous earthwork sites in the Midwest and Southeastern United States, from Poverty Point to Ocmulgee. The project shows the skill, organization, and spiritual and communal motivation behind these monuments, and it pushes back against the long history of false claims that someone other than Indigenous peoples built them.</p>
+    <p>Each site was researched using sources from the National Park Service, UNESCO, state historic sites, university research news, and peer-reviewed scholarship. Locations were mapped and narrated in <a href="https://storymap.knightlab.com/" target="_blank" rel="noopener">StoryMapJS</a> by Northwestern University's Knight Lab, using an Esri World Topographic basemap. The chronology and period summaries were assembled from those sources to place each site in time. Where sources disagree, as with the date of Serpent Mound, the most recent dating is used and the alternative is noted.</p>
+  </div>
+</section>
+
+<section id="references" class="refs">
+  <div class="col">
+    <h2 class="sec">Notes</h2>
+    <div class="footnotes">
+      <ol>
+        <li id="fn1">Serpent Mound's date has long been debated. Earlier radiocarbon dates suggested construction c. 1070 CE by the Fort Ancient culture. A 2014 multistage dating study (Herrmann et al., 2014) placed the original construction c. 300 BCE, during the Early Woodland period, with later repairs by Fort Ancient peoples. <a href="#fnref1" aria-label="Back to text">↩</a></li>
+      </ol>
+    </div>
+
+    <h2 class="sec" style="margin-top:48px">References</h2>
+
+    <h3>Hopewell Ceremonial Centers</h3>
+    <ul>
+      <li>Hopewell Ceremonial Earthworks. (n.d.). <em>Home</em>. <a href="https://hopewellearthworks.org/">https://hopewellearthworks.org/</a></li>
+      <li>National Park Service. (2025a, September 26). <em>Learn about the park</em>. Hopewell Culture National Historical Park. <a href="https://www.nps.gov/hocu/learn/index.htm">https://www.nps.gov/hocu/learn/index.htm</a></li>
+      <li>National Park Service. (2025b, November 20). <em>Hopewell ceremonial earthworks</em>. Hopewell Culture National Historical Park. <a href="https://www.nps.gov/hocu/learn/historyculture/hopewell-ceremonial-earthworks.htm">https://www.nps.gov/hocu/learn/historyculture/hopewell-ceremonial-earthworks.htm</a></li>
+      <li>National Park Service. (2026, August 25). <em>Hopewell Culture National Historical Park</em>. <a href="https://www.nps.gov/hocu/index.htm">https://www.nps.gov/hocu/index.htm</a></li>
+      <li>UNESCO World Heritage Centre. (n.d.). <em>Hopewell ceremonial earthworks</em>. <a href="https://whc.unesco.org/en/list/1689/">https://whc.unesco.org/en/list/1689/</a></li>
+    </ul>
+
+    <h3>Cahokia</h3>
+    <ul>
+      <li>Cahokia Mounds State Historic Site. (n.d.). <em>Cahokia Mounds State Historic Site</em>. <a href="https://cahokiamounds.org/">https://cahokiamounds.org/</a></li>
+      <li>Pauketat, T. R. (n.d.). <em>Cahokia: A pre-Columbian American city</em>. Gilder Lehrman Institute of American History. <a href="https://www.gilderlehrman.org/history-resources/essays/cahokia-pre-columbian-american-city">https://www.gilderlehrman.org/history-resources/essays/cahokia-pre-columbian-american-city</a></li>
+      <li>Tainter, J. A. (2019). Cahokia: Urbanization, metabolism, and collapse. <em>Frontiers in Sustainable Cities, 1</em>, Article 6. <a href="https://doi.org/10.3389/frsc.2019.00006">https://doi.org/10.3389/frsc.2019.00006</a></li>
+      <li>UNESCO World Heritage Centre. (n.d.). <em>Cahokia Mounds State Historic Site</em>. <a href="https://whc.unesco.org/en/list/198/">https://whc.unesco.org/en/list/198/</a></li>
+      <li>Woolston, C. (2024, July 2). <em>New study adds to mystery of Cahokia exodus</em>. The Ampersand, Arts &amp; Sciences at Washington University in St. Louis. <a href="https://artsci.washu.edu/ampersand/new-study-adds-mystery-cahokia-exodus">https://artsci.washu.edu/ampersand/new-study-adds-mystery-cahokia-exodus</a></li>
+    </ul>
+
+    <h3>Serpent Mound</h3>
+    <ul>
+      <li>Herrmann, E. W., Monaghan, G. W., Romain, W. F., Schilling, T. M., Burks, J., Leone, K. L., Purtill, M. P., &amp; Tonetti, A. C. (2014). A new multistage construction chronology for the Great Serpent Mound, USA. <em>Journal of Archaeological Science, 50</em>, 117–125. <a href="https://doi.org/10.1016/j.jas.2014.07.004">https://doi.org/10.1016/j.jas.2014.07.004</a></li>
+      <li>Ohio History Connection. (n.d.). <em>Serpent Mound</em>. <a href="https://www.ohiohistory.org/visit/browse-historical-sites/serpent-mound/">https://www.ohiohistory.org/visit/browse-historical-sites/serpent-mound/</a></li>
+      <li>StateParks.com. (n.d.). <em>Serpent Mound historical site</em>. <a href="https://www.greatserpentmound.com/">https://www.greatserpentmound.com/</a></li>
+      <li>Visitors Bureau of Highland County. (n.d.). <em>Serpent Mound State Memorial</em> [Photograph]. Visit Highland County. <a href="https://www.visithighlandcounty.com/my-assets/img/eat-shop-play/Serpent%20Mound.png">https://www.visithighlandcounty.com/my-assets/img/eat-shop-play/Serpent%20Mound.png</a></li>
+    </ul>
+
+    <h3>Poverty Point</h3>
+    <ul>
+      <li>Greenlee, D. M. (2024, February 26). <em>Poverty Point</em>. 64 Parishes. Louisiana Endowment for the Humanities. <a href="https://64parishes.org/entry/poverty-point">https://64parishes.org/entry/poverty-point</a></li>
+      <li>Louisiana State Parks. (n.d.). <em>Poverty Point World Heritage Site</em>. <a href="https://www.lastateparks.com/historic-sites/poverty-point-world-heritage-site">https://www.lastateparks.com/historic-sites/poverty-point-world-heritage-site</a></li>
+      <li>ltipton. (2018, October 5). <em>Tracing galena artifacts at Poverty Point back to their source</em>. Vassar College. <a href="https://pages.vassar.edu/tracing-galena-artifacts-at-poverty-point-back-to-their-source/">https://pages.vassar.edu/tracing-galena-artifacts-at-poverty-point-back-to-their-source/</a></li>
+      <li>UNESCO World Heritage Centre. (n.d.). <em>Monumental earthworks of Poverty Point</em>. <a href="https://whc.unesco.org/en/list/1435/">https://whc.unesco.org/en/list/1435/</a></li>
+      <li>Woolston, C. (2025, October 27). <em>Why did ancient people build Poverty Point?</em> The Source, Washington University in St. Louis. <a href="https://source.washu.edu/2025/10/why-did-ancient-people-build-poverty-point/">https://source.washu.edu/2025/10/why-did-ancient-people-build-poverty-point/</a></li>
+    </ul>
+
+    <h3>Moundville, Alabama Site</h3>
+    <ul>
+      <li>City of Moundville. (n.d.). <em>Archaeological park</em>. <a href="https://www.moundvillealabama.com/community/parks/archaeological-park">https://www.moundvillealabama.com/community/parks/archaeological-park</a></li>
+      <li>University of Alabama Museums. (n.d.). <em>Ancient site</em>. Moundville Archaeological Park. <a href="https://moundville.museums.ua.edu/ancient-site/">https://moundville.museums.ua.edu/ancient-site/</a></li>
+    </ul>
+
+    <h3>Ocmulgee Mounds</h3>
+    <ul>
+      <li>National Park Service. (2026, November 20). <em>Ocmulgee Mounds National Historical Park</em>. <a href="https://www.nps.gov/ocmu/index.htm">https://www.nps.gov/ocmu/index.htm</a></li>
+    </ul>
+
+    <h3>Image &amp; Media Credits</h3>
+    <ul>
+      <li>Cahokia Mounds State Historic Site. (2024). <em>Cahokia highlights</em> [Video]. <a href="https://cahokiamounds.org/wp-content/uploads/2024/03/Cahokia-Highlights-720p.mp4">https://cahokiamounds.org/wp-content/uploads/2024/03/Cahokia-Highlights-720p.mp4</a></li>
+      <li>Encyclopaedia Britannica. (n.d.). <em>Monks Mound, Cahokia Mounds State Historic Site</em> [Photograph]. In <em>Cahokia Mounds</em>. <a href="https://www.britannica.com/place/Cahokia-Mounds">https://www.britannica.com/place/Cahokia-Mounds</a></li>
+      <li>Louisiana Office of State Parks. (n.d.). <em>Mound A at Poverty Point</em> [Aerial photograph]. Louisiana Sportsman. <a href="https://www.louisianasportsman.com/wp-content/uploads/2025/01/PovertyPointMain.jpg">https://www.louisianasportsman.com/wp-content/uploads/2025/01/PovertyPointMain.jpg</a></li>
+      <li>Pate, M. (n.d.). <em>Painting of Poverty Point</em> [Painting]. 64 Parishes. <a href="https://64parishes.org/entry-image/painting-of-poverty-point">https://64parishes.org/entry-image/painting-of-poverty-point</a></li>
+    </ul>
+    <p class="note">Images of the Great Circle (Hopewell Ceremonial Earthworks), Moundville (University of Alabama Museums), and Ocmulgee (National Park Service) come from sources listed above.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="col">
+    <span>Cassidy Hall · Intro to Digital Humanities · 2026</span>
+    <span>Built with StoryMapJS · Basemap © Esri</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Theme toggle ---------- */
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+
+/* ---------- StoryMap + journey bar ---------- */
+var storymap;
+var SCRIPT_PATH = 'https://cdn.knightlab.com/libs/storymapjs/0.9.6/js';
+var STOPS = ['Overview', 'Great Circle', 'Ritual Economies', 'Cahokia', 'Cahokia’s Collapse',
+             'Serpent Mound', 'Poverty Point', 'Discoveries', 'Moundville', 'Ocmulgee'];
+var FULL = ['Overview', 'Hopewell Great Circle, Ohio', 'Hopewell Ritual Economies, Ohio', 'Cahokia, Illinois',
+            'Cahokia’s Collapse, Illinois', 'Serpent Mound, Ohio', 'Poverty Point, Louisiana',
+            'Poverty Point’s Discoveries, Louisiana', 'Moundville, Alabama', 'Ocmulgee Mounds, Georgia'];
+
+function startSlide() {
+  try { var n = parseInt(new URLSearchParams(location.search).get('start_at_slide'), 10); return isNaN(n) ? 0 : n; }
+  catch (e) { return 0; }
+}
+
+function buildStoryMap(data) {
+  if (!data || !data.storymap) { return; }
+  var font = data.font_css || 'stock:default';
+  if (font.indexOf('stock:') === 0) {
+    font = SCRIPT_PATH.replace(/\/js$/, '') + '/css/fonts/font.' + font.split(':')[1] + '.css';
+  }
+  KLStoryMap.loadCSS(font, function () {});
+  storymap = new KLStoryMap.StoryMap('storymap-embed', data, {
+    script_path: SCRIPT_PATH,
+    start_at_slide: startSlide(),
+    duration: 1600,              // slower, smoother glide between stops
+    less_bounce: false,          // zoom out a little, glide, zoom back in
+    line_follows_path: true,
+    line_color: '#a4542f',       // traveled route
+    line_color_inactive: '#8a7a63',
+    line_weight: 3,
+    line_opacity: 0.9,
+    line_dash: ''
+  });
+}
+
+function styleRoute() {
+  // Make the route ahead faint and dotted, and the traveled route solid.
+  var m = storymap && storymap._map;
+  if (!m || !m._line || !m._line_active || !m._line.setStyle) return false;
+  m._line.setStyle({ dashArray: '2,8', opacity: 0.6, weight: 2.5, color: '#8a7a63' });
+  m._line_active.setStyle({ dashArray: null, opacity: 0.95, weight: 3.5, color: '#a4542f' });
+  return true;
+}
+
+var journey = (function () {
+  var list = document.getElementById('journeyStops');
+  var fill = document.getElementById('journeyFill');
+  var now = document.getElementById('journeyNow');
+  var count = document.getElementById('journeyCount');
+  list.innerHTML = STOPS.map(function (s, i) {
+    return '<li><button type="button" data-slide="' + i + '" title="' + FULL[i] + '"><span class="dot"></span>' + s + '</button></li>';
+  }).join('');
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-slide]');
+    if (b) navigate(parseInt(b.getAttribute('data-slide'), 10));
+  });
+  var shown = -1;
+  function update(i) {
+    if (i === shown) return;
+    shown = i;
+    var btns = list.querySelectorAll('button');
+    btns.forEach(function (b, j) {
+      b.classList.toggle('current', j === i);
+      b.classList.toggle('visited', j < i);
+      if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    fill.style.width = (i / (STOPS.length - 1) * 100) + '%';
+    now.textContent = FULL[i];
+    count.textContent = 'Stop ' + (i + 1) + ' of ' + STOPS.length;
+    var cur = btns[i];
+    if (cur) list.scrollTo({ left: cur.offsetLeft - list.clientWidth / 2 + cur.offsetWidth / 2, behavior: 'smooth' });
+    // fade in the arriving slide's text and media
+    var slides = document.querySelectorAll('#storymap-embed .vco-slide-content');
+    slides.forEach(function (s) { s.classList.remove('arrive'); });
+    if (slides[i]) { void slides[i].offsetWidth; slides[i].classList.add('arrive'); }
+  }
+  return { update: update };
+})();
+
+buildStoryMap(window.STORYMAP_DATA);
+if (storymap) {
+  storymap.on('change', function (e) { if (e && typeof e.current_slide === 'number') journey.update(e.current_slide); });
+  storymap.on('loaded', function () { styleRoute(); journey.update(startSlide()); });
+  // Fallback in case 'loaded' fired before the listener was attached
+  (function retry(n) { if (!styleRoute() && n > 0) setTimeout(function () { retry(n - 1); }, 300); })(20);
+  (function retry(n) { if (!installSmoothFlight() && n > 0) setTimeout(function () { retry(n - 1); }, 200); })(50);
+}
+
+/* ---------- Smooth map flight ----------
+   StoryMapJS asks Leaflet 0.7 to pan and zoom in one step. Leaflet can't animate that when the
+   next site is off-screen or more than 4 zoom levels away, so the map snaps. This replaces it with
+   three stages, each a single hardware-accelerated animation: zoom out if needed, glide across
+   with an ease-in-out curve, then zoom in. A newer click cancels a flight that's still in progress. */
+function installSmoothFlight() {
+  var mw = storymap && storymap._map;          // StoryMapJS map wrapper
+  if (!mw || !mw._map || mw.__smooth) return !!(mw && mw.__smooth);
+  var lm = mw._map;                            // Leaflet map
+  var flight = 0;
+
+  function waitFor(evt, ms) {
+    return new Promise(function (res) {
+      var done = false;
+      function finish() { if (!done) { done = true; lm.off(evt, finish); res(); } }
+      lm.on(evt, finish);
+      setTimeout(finish, ms);
+    });
+  }
+  // Leaflet's pan runs as a hardware-accelerated CSS transition (smooth even while tiles load),
+  // but its timing curve rushes out and then crawls. Use an ease-in-out curve for our glides.
+  var PA = L.PosAnimation && L.PosAnimation.prototype;
+  if (PA && !PA.__eased) {
+    var origRun = PA.run;
+    PA.run = function (el, newPos, duration, easeLinearity) {
+      if (!window.__glide) return origRun.apply(this, arguments);
+      this.stop();
+      this._el = el; this._inProgress = true; this._newPos = newPos;
+      this.fire('start');
+      el.style[L.DomUtil.TRANSITION] = 'all ' + (duration || 0.25) + 's cubic-bezier(.42,0,.25,1)';
+      L.DomEvent.on(el, L.DomUtil.TRANSITION_END, this._onTransitionEnd, this);
+      L.DomUtil.setPosition(el, newPos);
+      L.Util.falseFn(el.offsetWidth);
+      this._stepTimer = setInterval(L.bind(this._onStep, this), 50);
+    };
+    // Leaflet 0.7 bug: a map tile's fade-in "transitionend" bubbles up to the map pane, and the
+    // pan animation treats it as its own end, so the pan stops early and snaps into place.
+    // Only accept the event when it comes from the pane itself.
+    var origEnd = PA._onTransitionEnd;
+    PA._onTransitionEnd = function (e) {
+      if (e && e.target && this._el && e.target !== this._el) return;
+      return origEnd.apply(this, arguments);
+    };
+    PA.__eased = true;
+  }
+
+  async function fly(target, zEnd) {
+    var id = ++flight;
+    // Before the map has a first position (initial load), place it directly.
+    if (!lm._loaded) { lm.setView(target, zEnd, { animate: false }); return; }
+    // 1. If the destination is far, zoom out once (a single smooth animation) so both places fit.
+    var both = L.latLngBounds([lm.getCenter(), target]);
+    var zFit = lm.getBoundsZoom(both, false, L.point(140, 140));
+    var zOut = Math.min(lm.getZoom(), zFit, zEnd);
+    if (zOut < lm.getZoom()) {
+      lm.setZoom(zOut, { animate: true });
+      await waitFor('zoomend', 700);
+      if (id !== flight) return;
+    }
+    // 2. Glide across with an ease-in-out curve. Longer trips take a little longer.
+    var z = lm.getZoom();
+    var dist = lm.project(target, z).distanceTo(lm.project(lm.getCenter(), z));
+    if (dist > 1) {
+      var secs = Math.min(1.8, Math.max(1.0, dist / 600));
+      window.__glide = true;
+      lm.panTo(target, { animate: true, duration: secs });
+      window.__glide = false;
+      await waitFor('moveend', secs * 1000 + 500);
+      if (id !== flight) return;
+    }
+    // 3. Zoom in once, centered on the site (one smooth animation).
+    if (lm.getZoom() !== zEnd) lm.setView(target, zEnd, { animate: true });
+  }
+
+  mw._viewTo = function (t, e) {
+    var o = this.options;
+    if (!o.map_as_image) this._line_active.setStyle({ opacity: 1 });
+    var z = this._getMapZoom();
+    if (t.zoom) z = t.zoom;
+    if (e && e.zoom && o.calculate_zoom) z = e.zoom;
+    var c = { lat: t.lat, lon: t.lon };
+    if (o.map_center_offset) c = this._getMapCenterOffset(c, z);
+    fly(L.latLng(c.lat, c.lng !== undefined ? c.lng : c.lon), z);
+    if (this._mini_map && o.width > o.skinny_size) {
+      (z - 1 <= this.zoom_min_max.min) ? this._mini_map.minimize() : this._mini_map.restore();
+    }
+  };
+
+  // The overview slide zooms out to show every site; make that a glide too.
+  var origOverview = mw._markerOverview;
+  mw._markerOverview = function () {
+    if (!lm._loaded || this.options.map_as_image || !this._markers || !this._markers.length) return origOverview.apply(this, arguments);
+    this._line_active.setStyle({ opacity: 0 });
+    var b = L.latLngBounds(this._getAllMarkersBounds(this._markers));
+    var z = lm.getBoundsZoom(b, false, L.point(30, 30));
+    var c = b.getCenter();
+    if (this.options.map_center_offset) {
+      z = z - 1;
+      c = this._getMapCenterOffset(c, z);
+    }
+    fly(L.latLng(c.lat, c.lng), z);
+    if (this._mini_map) this._mini_map.minimize();
+  };
+
+  mw.__smooth = true;
+  return true;
+}
+journey.update(startSlide());
+
+// StoryMapJS's goTo() doesn't fire 'change', so update the route bar ourselves,
+// and watch current_slide to catch any other way the slide changes (e.g. Back To Beginning).
+function navigate(i) {
+  if (!storymap) return;
+  storymap.goTo(i);
+  journey.update(i);
+}
+(function () {
+  var last = startSlide();
+  setInterval(function () {
+    if (storymap && typeof storymap.current_slide === 'number' && storymap.current_slide !== last) {
+      last = storymap.current_slide;
+      journey.update(last);
+    }
+  }, 300);
+})();
+window.addEventListener('resize', function () { if (storymap) storymap.updateDisplay(); });
+
+function goToSlide(i) {
+  document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
+  navigate(i);
+}
+
+/* ---------- Chronology ---------- */
+(function () {
+  var MIN = -2000, MAX = 1700;
+  function pct(y) { return ((y - MIN) / (MAX - MIN) * 100) + '%'; }
+  function fmt(y) { return y < 0 ? Math.abs(y) + ' BCE' : (y === 0 ? '1 CE' : y + ' CE'); }
+
+  var periods = [
+    { name: 'Late Archaic', start: -2000, end: -1000, c: '--p-archaic' },
+    { name: 'Early Woodland', start: -1000, end: -200, c: '--p-early' },
+    { name: 'Middle Woodland', start: -200, end: 500, c: '--p-middle' },
+    { name: 'Late Woodland', start: 500, end: 900, c: '--p-late' },
+    { name: 'Mississippian', start: 900, end: 1600, c: '--p-miss' },
+    { name: '', start: 1600, end: 1700, c: '--rule' }
+  ];
+
+  // slide = index in the StoryMap
+  var sites = [
+    { name: 'Poverty Point', slide: 6, span: [-1700, -1100], dates: 'c. 1700 – 1100 BCE', period: 'Late Archaic', loc: 'Louisiana' },
+    { name: 'Serpent Mound', slide: 5, span: [-300], fn: true, dates: 'c. 300 BCE', period: 'Early Woodland (Adena)', loc: 'Ohio' },
+    { name: 'Newark Great Circle', slide: 1, span: [1, 400], dates: 'c. 1 – 400 CE', period: 'Middle Woodland (Hopewell)', loc: 'Ohio' },
+    { name: 'Ocmulgee Mounds', slide: 9, span: [900, 1150], dates: 'c. 900 – 1150 CE', period: 'Early Mississippian', loc: 'Georgia' },
+    { name: 'Moundville', slide: 8, span: [1000, 1450], dates: 'c. 1000 – 1450 CE', period: 'Mississippian', loc: 'Alabama' },
+    { name: 'Cahokia', slide: 3, span: [1050, 1350], dates: 'c. 1050 – 1350 CE (peak c. 1100)', period: 'Mississippian', loc: 'Illinois' }
+  ];
+  var FN = '<sup class="fn"><a href="#fn1" id="fnref1">1</a></sup>';
+
+  var html = '<div class="tl-bands">';
+  periods.forEach(function (p) {
+    html += '<div class="tl-band" style="left:' + pct(p.start) + ';width:calc(' + pct(p.end) + ' - ' + pct(p.start) +
+      ');background:var(' + p.c + ')" title="' + p.name + '">' + p.name + '</div>';
+  });
+  html += '</div><div class="tl-rows">';
+  sites.forEach(function (s) {
+    var a = s.span[0], b = s.span.length > 1 ? s.span[1] : null;
+    var aria = s.name + ', ' + s.dates + '. Show on map.';
+    html += '<div class="tl-row">';
+    if (b === null) {
+      html += '<button class="tl-bar point" style="left:' + pct(a) + '" aria-label="' + aria + '" title="' + s.name + ' (' + s.dates + ')" data-slide="' + s.slide + '"></button>';
+    } else {
+      html += '<button class="tl-bar" style="left:' + pct(a) + ';width:calc(' + pct(b) + ' - ' + pct(a) + ')" aria-label="' + aria + '" title="' + s.name + ' (' + s.dates + ')" data-slide="' + s.slide + '"></button>';
+    }
+    var end = b === null ? a : b;
+    if (end < 1300) {
+      html += '<button class="tl-label" style="left:calc(' + pct(end) + ' + 14px)" data-slide="' + s.slide + '">' + s.name + '</button>';
+    } else {
+      html += '<button class="tl-label" style="right:calc(100% - ' + pct(a) + ' + 10px)" data-slide="' + s.slide + '">' + s.name + '</button>';
+    }
+    html += '</div>';
+  });
+  html += '</div><div class="tl-axis">';
+  for (var y = -2000; y <= 1500; y += 500) {
+    html += '<span class="tl-tick" style="left:' + pct(y) + '">' + (y === 0 ? '1 BCE / CE' : fmt(y)) + '</span>';
+  }
+  html += '</div>';
+  var tl = document.getElementById('tl');
+  tl.innerHTML = html;
+  tl.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-slide]');
+    if (t) goToSlide(parseInt(t.getAttribute('data-slide'), 10));
+  });
+
+  var tbody = document.getElementById('tl-table');
+  tbody.innerHTML = sites.map(function (s) {
+    return '<tr><td><a href="#map-section" data-slide="' + s.slide + '">' + s.name + '</a></td><td>' + s.dates + (s.fn ? FN : '') +
+      '</td><td>' + s.period + '</td><td>' + s.loc + '</td></tr>';
+  }).join('');
+  tbody.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-slide]');
+    if (a) { e.preventDefault(); goToSlide(parseInt(a.getAttribute('data-slide'), 10)); }
+  });
+})();
+</script>
+</body>
+</html>
