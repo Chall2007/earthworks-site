@@ -23,13 +23,13 @@ window.STORYMAP_DATA = {
     },
     "type": "overview",
     "background": {
-     "color": "#8c7162",
+     "color": "#2b2019",
      "opacity": 100
     }
    },
    {
     "background": {
-     "color": "#5e7a68",
+     "color": "#2f3a2a",
      "opacity": 100
     },
     "date": "",
@@ -51,7 +51,7 @@ window.STORYMAP_DATA = {
    },
    {
     "background": {
-     "color": "#5e7a68",
+     "color": "#2f3a2a",
      "opacity": 100
     },
     "date": "",
@@ -73,7 +73,7 @@ window.STORYMAP_DATA = {
    },
    {
     "background": {
-     "color": "#848370",
+     "color": "#47271d",
      "opacity": 100
     },
     "date": "",
@@ -95,7 +95,7 @@ window.STORYMAP_DATA = {
    },
    {
     "background": {
-     "color": "#848370",
+     "color": "#47271d",
      "opacity": 100
     },
     "date": "",
@@ -133,7 +133,7 @@ window.STORYMAP_DATA = {
      "text": "<span><p>The Serpent Mound is a spectacular earthwork. The unique snake-like formation, from which its name is derived, draws many in. Unfortunately, the aesthetic nature of this mound has wound itself up in fraudulent claims of its origins. Simply, some find the complexity and thorough intention put into this project to be that of indigenous groups to be incapable of. The snake's head aligns with the summer solstice, an incredible detail intentionally placed there by indigenous peoples. But some modern researchers aim to discredit the extensive work of native groups, claiming to be the work of a lost European race. Again, promoting a rhetoric that encourages eurocentrism and discredits the achievements and complexity of early native populations.</p></span>"
     },
     "background": {
-     "color": "#706330",
+     "color": "#3a361f",
      "opacity": 100
     }
    },
@@ -155,7 +155,7 @@ window.STORYMAP_DATA = {
      "zoom": 10
     },
     "background": {
-     "color": "#7f6e5d",
+     "color": "#42301f",
      "opacity": 100
     }
    },
@@ -177,7 +177,7 @@ window.STORYMAP_DATA = {
      "zoom": 10
     },
     "background": {
-     "color": "#7f6e5d",
+     "color": "#42301f",
      "opacity": 100
     }
    },
@@ -199,7 +199,7 @@ window.STORYMAP_DATA = {
      "zoom": 10
     },
     "background": {
-     "color": "#bfac84",
+     "color": "#463518",
      "opacity": 100
     }
    },
@@ -221,7 +221,7 @@ window.STORYMAP_DATA = {
      "zoom": 10
     },
     "background": {
-     "color": "#7c8f68",
+     "color": "#2c3430",
      "opacity": 100
     }
    }
